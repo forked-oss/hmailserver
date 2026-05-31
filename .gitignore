@@ -46,3 +46,6 @@ hmailserver/source/Server/hMailServer.Minidump/x64/*
 /.claude/*
 **/.vs/*
 /hmailserver/.claude/*
+
+# Weekly security audit artifacts
+.audit/
