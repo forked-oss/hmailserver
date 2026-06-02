@@ -2,6 +2,20 @@
 
 Scanned commit: `1909af082da83d608c2cffb98f6f33caaff4a65d`
 
+## High: Script injection via mail authentication password in OnClientValidatePassword
+
+**Location:** `hmailserver/source/Server/Common/Scripting/Events.cpp`
+
+**Attacker:** Remote SMTP/IMAP/POP3 client when event scripting is enabled.
+
+**Controlled input:** Authentication password with VBScript statement breaks.
+
+**Attack path:** Password embedded in dynamically built VBScript `Call` string with quote-only escaping; `ScriptServer::FireEvent` executes concatenated script via ActiveScript.
+
+**Impact:** Arbitrary VBScript/JScript execution as hMailServer Windows service account; injected `Result.Value = 0` can bypass authentication.
+
+**Remediation:** Do not embed user input in script source; use safe parameter-passing mechanisms.
+
 ## High: Unauthenticated COM server-admin when administrator password is unset
 
 **Location:** `hmailserver/source/Server/COM/COMAuthentication.cpp`
